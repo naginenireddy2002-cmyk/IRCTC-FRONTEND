@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>IRCTC Mini Simulator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <h1>IRCTC Booking Simulator</h1>
+
+    <div class="nav">
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('signup')">Signup</button>
+      <button onclick="showPage('login')">Login</button>
+      <button onclick="showPage('search')">Search Trains</button>
+      <button onclick="showPage('passenger')">Passenger List</button>
+      <button onclick="showPage('payment')">Payment</button>
+      <button onclick="showPage('admin')">Admin</button>
+    </div>
+
+    <!-- HOME -->
+    <div id="home" class="main-box page">
+      <h2>Welcome to IRCTC Mini App</h2>
+      <p>Use the menu to navigate between booking features.</p>
+    </div>
+
+    <!-- SIGNUP -->
+    <div id="signup" class="main-box page" style="display: none">
+      <h2>User Signup</h2>
+      <input id="suName" placeholder="Full Name" />
+      <input id="suEmail" placeholder="Email" />
+      <input id="suPass" type="password" placeholder="Password" />
+      <button class="small-btn" onclick="signup()">Create Account</button>
+      <p id="suMsg"></p>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="login" class="main-box page" style="display: none">
+      <h2>User Login</h2>
+      <input id="loEmail" placeholder="Email" />
+      <input id="loPass" type="password" placeholder="Password" />
+      <button class="small-btn" onclick="login()">Login</button>
+      <p id="loMsg"></p>
+    </div>
+
+    <!-- SEARCH TRAINS -->
+    <div id="search" class="main-box page" style="display: none">
+      <h2>Search Trains</h2>
+      <div class="flex">
+        <div class="col"><input id="src" placeholder="Source" /></div>
+        <div class="col"><input id="dst" placeholder="Destination" /></div>
+      </div>
+      <input type="date" id="date" />
+      <button class="small-btn" onclick="searchTrains()">Search</button>
+
+      <div id="searchResult" class="result"></div>
+    </div>
+
+    <!-- PASSENGER MASTER -->
+    <div id="passenger" class="main-box page" style="display: none">
+      <h2>Add Passenger</h2>
+      <input id="pName" placeholder="Passenger Name" />
+      <input id="pAge" placeholder="Age" />
+      <select id="pGender">
+        <option>Male</option>
+        <option>Female</option>
+      </select>
+      <button class="small-btn" onclick="addPassenger()">Save</button>
+
+      <h3>Saved Passengers</h3>
+      <div id="passList" class="result"></div>
+    </div>
+
+    <!-- PAYMENT -->
+    <div id="payment" class="main-box page" style="display: none">
+      <h2>Payment</h2>
+      <input id="card" placeholder="Card/UPI Number" />
+      <button class="small-btn" onclick="payNow()">Pay
+      
+      </button>
+      <p id="payMsg"></p>
+    </div>
+
+    <!-- ADMIN -->
+    <div id="admin" class="main-box page" style="display: none">
+      <h2>Admin – Add Train Route</h2>
+      <input id="tNum" placeholder="Train Number" />
+      <input id="tName" placeholder="Train Name" />
+      <input id="tFrom" placeholder="Source" />
+      <input id="tTo" placeholder="Destination" />
+      <button class="small-btn" onclick="addTrain()">Add Train</button>
+
+      <h3>Saved Routes</h3>
+      <div id="adminList" class="result"></div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
